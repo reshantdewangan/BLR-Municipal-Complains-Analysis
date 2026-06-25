@@ -1,0 +1,42 @@
+1.Highest No of Complains grouped by Category.
+
+SELECT
+    category_title,
+    COUNT(*) AS complaints
+FROM blr_municipal
+GROUP BY category_title
+ORDER BY complaints DESC;
+
+
+
+2. Highest No of Complains from each ward with complain percentage of each ward/total complains
+
+SELECT
+    ward_title,
+    COUNT(*) AS total_complaints,
+    ROUND(
+        COUNT(*) * 100.0 /
+        (SELECT COUNT(*) FROM blr_municipal),
+        2
+    ) AS complaint_percentage
+FROM blr_municipal
+GROUP BY ward_title
+ORDER BY total_complaints DESC;
+
+
+
+
+3. No of complains each Category that has been resolved 
+
+SELECT
+    category_title,
+    COUNT(*) AS total_complaints,
+    SUM(CASE WHEN complaint_status_title = 'Resolved' THEN 1 ELSE 0 END) AS resolved_complaints,
+    ROUND(
+        SUM(CASE WHEN complaint_status_title = 'Resolved' THEN 1 ELSE 0 END) * 100.0
+        / COUNT(*),
+        2
+    ) AS resolution_rate
+FROM blr_municipal
+GROUP BY category_title
+ORDER BY resolution_rate DESC;
