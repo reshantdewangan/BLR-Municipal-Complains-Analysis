@@ -341,12 +341,9 @@ The Power BI / Excel dashboard provides an interactive summary of municipal perf
 ```
 blr_municipal/
 │
-├── BLR_Municipal_issue_logs.csv          # Raw municipal complaint dataset (16,071 records)
 ├── BLR_Municipal_issue_logs_Format.csv   # Standardized CSV dataset format
-├── BLR_Municipal_issue_logs_copy.xlsx    # Excel workbook with pivot summaries
 ├── blr_municipal.txt                     # SQL analytical queries
 ├── analyze_data.py                       # Python ETL and analytical profiling script
-├── promptforreadme.txt                   # README generation prompt & requirements
 ├── images/
 │   └── dashboard.png                     # Dashboard preview image placeholder
 └── README.md                             # Project documentation
